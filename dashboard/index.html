@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">Pre-token protocols, ranked by implied launch value</p>
+  <h1>Token launch radar</h1>
+  <p class="lede">
+    Every protocol below has no token on record. The radar ranks them by
+    an implied pre-token value built from their own figures — total value
+    locked, seven-day change, how long they have run, and how many chains
+    they live on. Snapshot date: <span id="snapshot-date">—</span>.
+  </p>
+</header>
+
+<main>
+  <section class="stats" aria-label="Overview">
+    <div class="stat">
+      <span class="stat-num" id="stats-total">—</span>
+      <span class="stat-label">protocols in snapshot</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stats-watchlist">—</span>
+      <span class="stat-label">watchlist protocols</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stats-latest">—</span>
+      <span class="stat-label">latest listing date</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stats-maxtvl">—</span>
+      <span class="stat-label">largest TVL in snapshot</span>
+    </div>
+  </section>
+
+  <section class="top3" aria-label="Top three picks">
+    <h2>Top 3 picks</h2>
+    <p class="section-note">The three highest implied values on the board, and why each one leads.</p>
+    <ol class="top3-list" id="top3-list"></ol>
+  </section>
+
+  <section class="chart-wrap" aria-label="Top ten by implied value">
+    <h2>Top 10 by implied value</h2>
+    <p class="section-note">Implied pre-token value in US dollars, log scale — the gap between first and tenth is real.</p>
+    <div id="chart" class="chart"></div>
+  </section>
+
+  <section class="board" id="board" aria-label="Ranked board">
+    <h2>The board</h2>
+    <p class="section-note"><span id="board-count">—</span> rows. Click a row for the full detail and its eight-step farm plan.</p>
+
+    <div class="controls">
+      <label class="control">
+        <span>Search</span>
+        <input id="search" type="search" placeholder="Name, slug or category" autocomplete="off">
+      </label>
+      <label class="control">
+        <span>Category</span>
+        <select id="category-filter">
+          <option value="">All categories</option>
+        </select>
+      </label>
+      <label class="control check">
+        <input id="watchlist-only" type="checkbox">
+        <span>Watchlist only</span>
+      </label>
+      <label class="control">
+        <span>Sort by</span>
+        <select id="sort">
+          <option value="rank">Rank</option>
+          <option value="implied_value_usd">Implied value</option>
+          <option value="tvl_usd">TVL</option>
+          <option value="change_7d">7-day change</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="num">Rank</th>
+            <th>Protocol</th>
+            <th>Category</th>
+            <th class="num">Chains</th>
+            <th class="num">TVL</th>
+            <th class="num">7-day</th>
+            <th class="num">Implied value</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+    </div>
+
+    <div class="pager">
+      <button id="prev-page" type="button">← Previous</button>
+      <span id="page-info">Page 1</span>
+      <button id="next-page" type="button">Next →</button>
+    </div>
+  </section>
+
+  <section class="method" aria-label="How the value is built">
+    <h2>How the value is built</h2>
+    <p>
+      Implied value = TVL<sup>0.85</sup> × growth × age × chains × 13.
+      TVL is concave, so a protocol ten times bigger is worth about seven
+      times more, not ten. Growth comes from the seven-day change,
+      clamped to −50%…+300%, with falls weighted 0.8 per point and rises
+      0.4 — the market punishes a crash harder than it rewards a spike.
+      Age is a log maturity curve from 0.5 (brand new) to 1.0 (about ten
+      years); a missing listing date counts as 365 days. Each extra chain
+      beyond the first adds 2%, capped at ten extra chains. Only
+      protocols with no token recorded can appear, and the big
+      wrapped, staked, bridged and exchange products the watchlist
+      passed over are left out on purpose. Nothing here is a hardcoded
+      name list: every number comes from the snapshot.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>Token launch radar — built from the snapshot alone. Not investment advice; a launch is never guaranteed.</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" id="modal-backdrop"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" type="button" aria-label="Close">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
